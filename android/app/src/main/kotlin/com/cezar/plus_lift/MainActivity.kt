@@ -1,4 +1,4 @@
-package com.example.plus_lift
+package com.cezar.plus_lift
 
 import io.flutter.embedding.android.FlutterActivity
 
