@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Edit(/lib/**)",
+      "Edit(/test/**)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter test:*)",
+      "Bash(dart format:*)"
+    ],
+    "ask": [
+      "Edit(/pubspec.yaml)",
+      "Edit(/android/**)",
+      "Edit(/ios/**)",
+      "Bash(flutter pub add:*)",
+      "Bash(flutter pub remove:*)",
+      "Bash(flutter pub upgrade:*)"
+    ],
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(flutter pub publish:*)",
+      "Bash(dart pub publish:*)",
+      "Edit(/web/**)",
+      "Edit(/macos/**)",
+      "Edit(/linux/**)",
+      "Edit(/windows/**)",
+      "Read(/**/key.properties)",
+      "Read(/**/*.jks)",
+      "Read(/**/*.keystore)",
+      "Read(/**/.env)",
+      "Read(/**/.env.*)",
+      "Edit(/**/key.properties)",
+      "Edit(/**/*.jks)",
+      "Edit(/**/*.keystore)",
+      "Edit(/**/.env)",
+      "Edit(/**/.env.*)"
+    ]
+  }
+}
