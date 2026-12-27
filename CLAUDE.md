@@ -6,7 +6,7 @@ and the app suggests the load for the next session based on best e1RM
 
 ## Product rules
 
-- Keep all logs. Never delete old sessions automatically.
+- Never delete old sessions automatically.
 - Base the suggested load on the last 5 sessions of each exercise.
 - Not decided yet, ask before choosing: e1RM formula, progression rule,
   database package, state management.
@@ -14,7 +14,6 @@ and the app suggests the load for the next session based on best e1RM
 ## Platform
 
 - Android is the only target for now. iOS may come later.
-- Don't edit `web/`, `macos/`, `linux/` or `windows/`.
 - App ID: `dev.cezar.plus_lift`. Don't change it.
 
 ## Commands
