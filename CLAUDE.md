@@ -6,6 +6,8 @@ and the app suggests the load for the next session based on best e1RM
 
 ## Product rules
 
+- v1 is an offline gym log: exercises added by hand, gym sessions, and all data
+  stored on the device. Load suggestions come after v1, so don't build them yet.
 - Never delete old sessions automatically.
 - Base the suggested load on the last 5 sessions of each exercise.
 - Not decided yet, ask before choosing: e1RM formula, progression rule,
@@ -33,6 +35,11 @@ After changing Dart code, run all three and report any failures.
 - Never read or edit signing keys or secrets (`key.properties`, `*.jks`,
   `*.keystore`, `.env`).
 - Do only what was asked. Suggest extra changes instead of making them.
+
+## Keeping the README current
+
+- When a change affects the app's structure, workflow, or roadmap, update
+  `README.md` in the same task. Skip it for changes that don't affect these.
 
 ## Where to save notes
 
