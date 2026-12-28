@@ -10,8 +10,8 @@ and the app suggests the load for the next session based on best e1RM
   stored on the device. Load suggestions come after v1, so don't build them yet.
 - Never delete old sessions automatically.
 - Base the suggested load on the last 5 sessions of each exercise.
-- Not decided yet, ask before choosing: e1RM formula, progression rule,
-  database package, state management.
+- Not decided yet, ask before choosing: e1RM formula, progression rule.
+- State management may move from `ChangeNotifier` to Riverpod in the future.
 
 ## Platform
 
