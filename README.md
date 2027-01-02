@@ -38,9 +38,9 @@ flutter analyze   # check for errors and lint problems
 flutter test      # run the tests
 ```
 
-The database tables are defined in `lib/data/database.dart` using
-[Drift](https://drift.simonbinder.eu). After changing them, regenerate
-`database.g.dart`:
+The database tables are defined in `lib/data/tables/` using
+[Drift](https://drift.simonbinder.eu), and listed in `lib/data/database.dart`.
+After changing them, regenerate `database.g.dart`:
 
 ```sh
 dart run build_runner build

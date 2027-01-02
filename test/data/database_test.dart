@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plus_lift/data/database.dart';
+import 'package:plus_lift/data/tables/exercises.dart';
 
 void main() {
   late AppDatabase db;
@@ -28,9 +29,9 @@ void main() {
     double weight = 22.25,
     int reps = 8,
   }) => db
-      .into(db.sets)
+      .into(db.exerciseSets)
       .insert(
-        SetsCompanion.insert(
+        ExerciseSetsCompanion.insert(
           sessionId: sessionId,
           exerciseId: exerciseId,
           position: 1,
@@ -61,7 +62,7 @@ void main() {
     final sessionId = await addSession();
     await addSet(sessionId: sessionId, exerciseId: exerciseId);
 
-    final set = await db.select(db.sets).getSingle();
+    final set = await db.select(db.exerciseSets).getSingle();
     expect(set.sessionId, sessionId);
     expect(set.exerciseId, exerciseId);
     expect(set.position, 1);

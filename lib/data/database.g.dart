@@ -568,11 +568,12 @@ class SessionsCompanion extends UpdateCompanion<Session> {
   }
 }
 
-class $SetsTable extends Sets with TableInfo<$SetsTable, ExerciseSet> {
+class $ExerciseSetsTable extends ExerciseSets
+    with TableInfo<$ExerciseSetsTable, ExerciseSet> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $SetsTable(this.attachedDatabase, [this._alias]);
+  $ExerciseSetsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -658,7 +659,7 @@ class $SetsTable extends Sets with TableInfo<$SetsTable, ExerciseSet> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'sets';
+  static const String $name = 'exercise_sets';
   @override
   VerificationContext validateIntegrity(
     Insertable<ExerciseSet> instance, {
@@ -746,8 +747,8 @@ class $SetsTable extends Sets with TableInfo<$SetsTable, ExerciseSet> {
   }
 
   @override
-  $SetsTable createAlias(String alias) {
-    return $SetsTable(attachedDatabase, alias);
+  $ExerciseSetsTable createAlias(String alias) {
+    return $ExerciseSetsTable(attachedDatabase, alias);
   }
 }
 
@@ -782,8 +783,8 @@ class ExerciseSet extends DataClass implements Insertable<ExerciseSet> {
     return map;
   }
 
-  SetsCompanion toCompanion(bool nullToAbsent) {
-    return SetsCompanion(
+  ExerciseSetsCompanion toCompanion(bool nullToAbsent) {
+    return ExerciseSetsCompanion(
       id: Value(id),
       sessionId: Value(sessionId),
       exerciseId: Value(exerciseId),
@@ -835,7 +836,7 @@ class ExerciseSet extends DataClass implements Insertable<ExerciseSet> {
     weight: weight ?? this.weight,
     reps: reps ?? this.reps,
   );
-  ExerciseSet copyWithCompanion(SetsCompanion data) {
+  ExerciseSet copyWithCompanion(ExerciseSetsCompanion data) {
     return ExerciseSet(
       id: data.id.present ? data.id.value : this.id,
       sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
@@ -876,14 +877,14 @@ class ExerciseSet extends DataClass implements Insertable<ExerciseSet> {
           other.reps == this.reps);
 }
 
-class SetsCompanion extends UpdateCompanion<ExerciseSet> {
+class ExerciseSetsCompanion extends UpdateCompanion<ExerciseSet> {
   final Value<int> id;
   final Value<int> sessionId;
   final Value<int> exerciseId;
   final Value<int> position;
   final Value<double> weight;
   final Value<int> reps;
-  const SetsCompanion({
+  const ExerciseSetsCompanion({
     this.id = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.exerciseId = const Value.absent(),
@@ -891,7 +892,7 @@ class SetsCompanion extends UpdateCompanion<ExerciseSet> {
     this.weight = const Value.absent(),
     this.reps = const Value.absent(),
   });
-  SetsCompanion.insert({
+  ExerciseSetsCompanion.insert({
     this.id = const Value.absent(),
     required int sessionId,
     required int exerciseId,
@@ -921,7 +922,7 @@ class SetsCompanion extends UpdateCompanion<ExerciseSet> {
     });
   }
 
-  SetsCompanion copyWith({
+  ExerciseSetsCompanion copyWith({
     Value<int>? id,
     Value<int>? sessionId,
     Value<int>? exerciseId,
@@ -929,7 +930,7 @@ class SetsCompanion extends UpdateCompanion<ExerciseSet> {
     Value<double>? weight,
     Value<int>? reps,
   }) {
-    return SetsCompanion(
+    return ExerciseSetsCompanion(
       id: id ?? this.id,
       sessionId: sessionId ?? this.sessionId,
       exerciseId: exerciseId ?? this.exerciseId,
@@ -965,7 +966,7 @@ class SetsCompanion extends UpdateCompanion<ExerciseSet> {
 
   @override
   String toString() {
-    return (StringBuffer('SetsCompanion(')
+    return (StringBuffer('ExerciseSetsCompanion(')
           ..write('id: $id, ')
           ..write('sessionId: $sessionId, ')
           ..write('exerciseId: $exerciseId, ')
@@ -982,7 +983,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ExercisesTable exercises = $ExercisesTable(this);
   late final $SessionsTable sessions = $SessionsTable(this);
-  late final $SetsTable sets = $SetsTable(this);
+  late final $ExerciseSetsTable exerciseSets = $ExerciseSetsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -990,7 +991,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     exercises,
     sessions,
-    sets,
+    exerciseSets,
   ];
 }
 
@@ -1011,20 +1012,19 @@ final class $$ExercisesTableReferences
     extends BaseReferences<_$AppDatabase, $ExercisesTable, Exercise> {
   $$ExercisesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$SetsTable, List<ExerciseSet>> _setsRefsTable(
-    _$AppDatabase db,
-  ) => MultiTypedResultKey.fromTable(
-    db.sets,
-    aliasName: 'exercises__id__sets__exercise_id',
+  static MultiTypedResultKey<$ExerciseSetsTable, List<ExerciseSet>>
+  _exerciseSetsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.exerciseSets,
+    aliasName: 'exercises__id__exercise_sets__exercise_id',
   );
 
-  $$SetsTableProcessedTableManager get setsRefs {
-    final manager = $$SetsTableTableManager(
+  $$ExerciseSetsTableProcessedTableManager get exerciseSetsRefs {
+    final manager = $$ExerciseSetsTableTableManager(
       $_db,
-      $_db.sets,
+      $_db.exerciseSets,
     ).filter((f) => f.exerciseId.id.sqlEquals($_itemColumn<int>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_setsRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_exerciseSetsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -1061,22 +1061,22 @@ class $$ExercisesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  Expression<bool> setsRefs(
-    Expression<bool> Function($$SetsTableFilterComposer f) f,
+  Expression<bool> exerciseSetsRefs(
+    Expression<bool> Function($$ExerciseSetsTableFilterComposer f) f,
   ) {
-    final $$SetsTableFilterComposer composer = $composerBuilder(
+    final $$ExerciseSetsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.sets,
+      referencedTable: $db.exerciseSets,
       getReferencedColumn: (t) => t.exerciseId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$SetsTableFilterComposer(
+          }) => $$ExerciseSetsTableFilterComposer(
             $db: $db,
-            $table: $db.sets,
+            $table: $db.exerciseSets,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1138,22 +1138,22 @@ class $$ExercisesTableAnnotationComposer
   GeneratedColumn<bool> get archived =>
       $composableBuilder(column: $table.archived, builder: (column) => column);
 
-  Expression<T> setsRefs<T extends Object>(
-    Expression<T> Function($$SetsTableAnnotationComposer a) f,
+  Expression<T> exerciseSetsRefs<T extends Object>(
+    Expression<T> Function($$ExerciseSetsTableAnnotationComposer a) f,
   ) {
-    final $$SetsTableAnnotationComposer composer = $composerBuilder(
+    final $$ExerciseSetsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.sets,
+      referencedTable: $db.exerciseSets,
       getReferencedColumn: (t) => t.exerciseId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$SetsTableAnnotationComposer(
+          }) => $$ExerciseSetsTableAnnotationComposer(
             $db: $db,
-            $table: $db.sets,
+            $table: $db.exerciseSets,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1177,7 +1177,7 @@ class $$ExercisesTableTableManager
           $$ExercisesTableUpdateCompanionBuilder,
           (Exercise, $$ExercisesTableReferences),
           Exercise,
-          PrefetchHooks Function({bool setsRefs})
+          PrefetchHooks Function({bool exerciseSetsRefs})
         > {
   $$ExercisesTableTableManager(_$AppDatabase db, $ExercisesTable table)
     : super(
@@ -1222,25 +1222,29 @@ class $$ExercisesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({setsRefs = false}) {
+          prefetchHooksCallback: ({exerciseSetsRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [if (setsRefs) db.sets],
+              explicitlyWatchedTables: [if (exerciseSetsRefs) db.exerciseSets],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
-                  if (setsRefs)
+                  if (exerciseSetsRefs)
                     await $_getPrefetchedDataByColumns<
                       Exercise,
                       $ExercisesTable,
                       ExerciseSet,
-                      $SetsTable
+                      $ExerciseSetsTable
                     >(
                       currentTable: table,
                       referencedTable: $$ExercisesTableReferences
-                          ._setsRefsTable(db),
+                          ._exerciseSetsRefsTable(db),
                       managerFromTypedResult: (p0) =>
-                          $$ExercisesTableReferences(db, table, p0).setsRefs,
+                          $$ExercisesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).exerciseSetsRefs,
                       currentColumn: 'id',
                       referencedColumn: 'exercise_id',
                       typedResults: items,
@@ -1265,7 +1269,7 @@ typedef $$ExercisesTableProcessedTableManager =
       $$ExercisesTableUpdateCompanionBuilder,
       (Exercise, $$ExercisesTableReferences),
       Exercise,
-      PrefetchHooks Function({bool setsRefs})
+      PrefetchHooks Function({bool exerciseSetsRefs})
     >;
 typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
   Value<int> id,
@@ -1282,20 +1286,19 @@ final class $$SessionsTableReferences
     extends BaseReferences<_$AppDatabase, $SessionsTable, Session> {
   $$SessionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$SetsTable, List<ExerciseSet>> _setsRefsTable(
-    _$AppDatabase db,
-  ) => MultiTypedResultKey.fromTable(
-    db.sets,
-    aliasName: 'sessions__id__sets__session_id',
+  static MultiTypedResultKey<$ExerciseSetsTable, List<ExerciseSet>>
+  _exerciseSetsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.exerciseSets,
+    aliasName: 'sessions__id__exercise_sets__session_id',
   );
 
-  $$SetsTableProcessedTableManager get setsRefs {
-    final manager = $$SetsTableTableManager(
+  $$ExerciseSetsTableProcessedTableManager get exerciseSetsRefs {
+    final manager = $$ExerciseSetsTableTableManager(
       $_db,
-      $_db.sets,
+      $_db.exerciseSets,
     ).filter((f) => f.sessionId.id.sqlEquals($_itemColumn<int>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_setsRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_exerciseSetsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -1326,22 +1329,22 @@ class $$SessionsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  Expression<bool> setsRefs(
-    Expression<bool> Function($$SetsTableFilterComposer f) f,
+  Expression<bool> exerciseSetsRefs(
+    Expression<bool> Function($$ExerciseSetsTableFilterComposer f) f,
   ) {
-    final $$SetsTableFilterComposer composer = $composerBuilder(
+    final $$ExerciseSetsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.sets,
+      referencedTable: $db.exerciseSets,
       getReferencedColumn: (t) => t.sessionId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$SetsTableFilterComposer(
+          }) => $$ExerciseSetsTableFilterComposer(
             $db: $db,
-            $table: $db.sets,
+            $table: $db.exerciseSets,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1395,22 +1398,22 @@ class $$SessionsTableAnnotationComposer
   GeneratedColumn<DateTime> get endedAt =>
       $composableBuilder(column: $table.endedAt, builder: (column) => column);
 
-  Expression<T> setsRefs<T extends Object>(
-    Expression<T> Function($$SetsTableAnnotationComposer a) f,
+  Expression<T> exerciseSetsRefs<T extends Object>(
+    Expression<T> Function($$ExerciseSetsTableAnnotationComposer a) f,
   ) {
-    final $$SetsTableAnnotationComposer composer = $composerBuilder(
+    final $$ExerciseSetsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.sets,
+      referencedTable: $db.exerciseSets,
       getReferencedColumn: (t) => t.sessionId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$SetsTableAnnotationComposer(
+          }) => $$ExerciseSetsTableAnnotationComposer(
             $db: $db,
-            $table: $db.sets,
+            $table: $db.exerciseSets,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1434,7 +1437,7 @@ class $$SessionsTableTableManager
           $$SessionsTableUpdateCompanionBuilder,
           (Session, $$SessionsTableReferences),
           Session,
-          PrefetchHooks Function({bool setsRefs})
+          PrefetchHooks Function({bool exerciseSetsRefs})
         > {
   $$SessionsTableTableManager(_$AppDatabase db, $SessionsTable table)
     : super(
@@ -1475,26 +1478,28 @@ class $$SessionsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({setsRefs = false}) {
+          prefetchHooksCallback: ({exerciseSetsRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [if (setsRefs) db.sets],
+              explicitlyWatchedTables: [if (exerciseSetsRefs) db.exerciseSets],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
-                  if (setsRefs)
+                  if (exerciseSetsRefs)
                     await $_getPrefetchedDataByColumns<
                       Session,
                       $SessionsTable,
                       ExerciseSet,
-                      $SetsTable
+                      $ExerciseSetsTable
                     >(
                       currentTable: table,
-                      referencedTable: $$SessionsTableReferences._setsRefsTable(
+                      referencedTable: $$SessionsTableReferences
+                          ._exerciseSetsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$SessionsTableReferences(
                         db,
-                      ),
-                      managerFromTypedResult: (p0) =>
-                          $$SessionsTableReferences(db, table, p0).setsRefs,
+                        table,
+                        p0,
+                      ).exerciseSetsRefs,
                       currentColumn: 'id',
                       referencedColumn: 'session_id',
                       typedResults: items,
@@ -1519,31 +1524,33 @@ typedef $$SessionsTableProcessedTableManager =
       $$SessionsTableUpdateCompanionBuilder,
       (Session, $$SessionsTableReferences),
       Session,
-      PrefetchHooks Function({bool setsRefs})
+      PrefetchHooks Function({bool exerciseSetsRefs})
     >;
-typedef $$SetsTableCreateCompanionBuilder = SetsCompanion Function({
-  Value<int> id,
-  required int sessionId,
-  required int exerciseId,
-  required int position,
-  required double weight,
-  required int reps,
-});
-typedef $$SetsTableUpdateCompanionBuilder = SetsCompanion Function({
-  Value<int> id,
-  Value<int> sessionId,
-  Value<int> exerciseId,
-  Value<int> position,
-  Value<double> weight,
-  Value<int> reps,
-});
+typedef $$ExerciseSetsTableCreateCompanionBuilder =
+    ExerciseSetsCompanion Function({
+      Value<int> id,
+      required int sessionId,
+      required int exerciseId,
+      required int position,
+      required double weight,
+      required int reps,
+    });
+typedef $$ExerciseSetsTableUpdateCompanionBuilder =
+    ExerciseSetsCompanion Function({
+      Value<int> id,
+      Value<int> sessionId,
+      Value<int> exerciseId,
+      Value<int> position,
+      Value<double> weight,
+      Value<int> reps,
+    });
 
-final class $$SetsTableReferences
-    extends BaseReferences<_$AppDatabase, $SetsTable, ExerciseSet> {
-  $$SetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$ExerciseSetsTableReferences
+    extends BaseReferences<_$AppDatabase, $ExerciseSetsTable, ExerciseSet> {
+  $$ExerciseSetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $SessionsTable _sessionIdTable(_$AppDatabase db) =>
-      db.sessions.createAlias('sets__session_id__sessions__id');
+      db.sessions.createAlias('exercise_sets__session_id__sessions__id');
 
   $$SessionsTableProcessedTableManager get sessionId {
     final $_column = $_itemColumn<int>('session_id')!;
@@ -1560,7 +1567,7 @@ final class $$SetsTableReferences
   }
 
   static $ExercisesTable _exerciseIdTable(_$AppDatabase db) =>
-      db.exercises.createAlias('sets__exercise_id__exercises__id');
+      db.exercises.createAlias('exercise_sets__exercise_id__exercises__id');
 
   $$ExercisesTableProcessedTableManager get exerciseId {
     final $_column = $_itemColumn<int>('exercise_id')!;
@@ -1577,8 +1584,9 @@ final class $$SetsTableReferences
   }
 }
 
-class $$SetsTableFilterComposer extends Composer<_$AppDatabase, $SetsTable> {
-  $$SetsTableFilterComposer({
+class $$ExerciseSetsTableFilterComposer
+    extends Composer<_$AppDatabase, $ExerciseSetsTable> {
+  $$ExerciseSetsTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -1652,8 +1660,9 @@ class $$SetsTableFilterComposer extends Composer<_$AppDatabase, $SetsTable> {
   }
 }
 
-class $$SetsTableOrderingComposer extends Composer<_$AppDatabase, $SetsTable> {
-  $$SetsTableOrderingComposer({
+class $$ExerciseSetsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExerciseSetsTable> {
+  $$ExerciseSetsTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -1727,9 +1736,9 @@ class $$SetsTableOrderingComposer extends Composer<_$AppDatabase, $SetsTable> {
   }
 }
 
-class $$SetsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $SetsTable> {
-  $$SetsTableAnnotationComposer({
+class $$ExerciseSetsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExerciseSetsTable> {
+  $$ExerciseSetsTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -1795,32 +1804,32 @@ class $$SetsTableAnnotationComposer
   }
 }
 
-class $$SetsTableTableManager
+class $$ExerciseSetsTableTableManager
     extends
         RootTableManager<
           _$AppDatabase,
-          $SetsTable,
+          $ExerciseSetsTable,
           ExerciseSet,
-          $$SetsTableFilterComposer,
-          $$SetsTableOrderingComposer,
-          $$SetsTableAnnotationComposer,
-          $$SetsTableCreateCompanionBuilder,
-          $$SetsTableUpdateCompanionBuilder,
-          (ExerciseSet, $$SetsTableReferences),
+          $$ExerciseSetsTableFilterComposer,
+          $$ExerciseSetsTableOrderingComposer,
+          $$ExerciseSetsTableAnnotationComposer,
+          $$ExerciseSetsTableCreateCompanionBuilder,
+          $$ExerciseSetsTableUpdateCompanionBuilder,
+          (ExerciseSet, $$ExerciseSetsTableReferences),
           ExerciseSet,
           PrefetchHooks Function({bool sessionId, bool exerciseId})
         > {
-  $$SetsTableTableManager(_$AppDatabase db, $SetsTable table)
+  $$ExerciseSetsTableTableManager(_$AppDatabase db, $ExerciseSetsTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$SetsTableFilterComposer($db: db, $table: table),
+              $$ExerciseSetsTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$SetsTableOrderingComposer($db: db, $table: table),
+              $$ExerciseSetsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$SetsTableAnnotationComposer($db: db, $table: table),
+              $$ExerciseSetsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -1829,7 +1838,7 @@ class $$SetsTableTableManager
                 Value<int> position = const Value.absent(),
                 Value<double> weight = const Value.absent(),
                 Value<int> reps = const Value.absent(),
-              }) => SetsCompanion(
+              }) => ExerciseSetsCompanion(
                 id: id,
                 sessionId: sessionId,
                 exerciseId: exerciseId,
@@ -1845,7 +1854,7 @@ class $$SetsTableTableManager
                 required int position,
                 required double weight,
                 required int reps,
-              }) => SetsCompanion.insert(
+              }) => ExerciseSetsCompanion.insert(
                 id: id,
                 sessionId: sessionId,
                 exerciseId: exerciseId,
@@ -1856,8 +1865,8 @@ class $$SetsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$SetsTable, ExerciseSet>(table),
-                  $$SetsTableReferences(db, table, e),
+                  e.readTable<$ExerciseSetsTable, ExerciseSet>(table),
+                  $$ExerciseSetsTableReferences(db, table, e),
                 ),
               )
               .toList(),
@@ -1885,10 +1894,9 @@ class $$SetsTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.sessionId,
-                        referencedTable: $$SetsTableReferences._sessionIdTable(
-                          db,
-                        ),
-                        referencedColumn: $$SetsTableReferences
+                        referencedTable: $$ExerciseSetsTableReferences
+                            ._sessionIdTable(db),
+                        referencedColumn: $$ExerciseSetsTableReferences
                             ._sessionIdTable(db)
                             .id,
                       ) as T;
@@ -1897,10 +1905,9 @@ class $$SetsTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.exerciseId,
-                        referencedTable: $$SetsTableReferences._exerciseIdTable(
-                          db,
-                        ),
-                        referencedColumn: $$SetsTableReferences
+                        referencedTable: $$ExerciseSetsTableReferences
+                            ._exerciseIdTable(db),
+                        referencedColumn: $$ExerciseSetsTableReferences
                             ._exerciseIdTable(db)
                             .id,
                       ) as T;
@@ -1917,17 +1924,17 @@ class $$SetsTableTableManager
       );
 }
 
-typedef $$SetsTableProcessedTableManager =
+typedef $$ExerciseSetsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $SetsTable,
+      $ExerciseSetsTable,
       ExerciseSet,
-      $$SetsTableFilterComposer,
-      $$SetsTableOrderingComposer,
-      $$SetsTableAnnotationComposer,
-      $$SetsTableCreateCompanionBuilder,
-      $$SetsTableUpdateCompanionBuilder,
-      (ExerciseSet, $$SetsTableReferences),
+      $$ExerciseSetsTableFilterComposer,
+      $$ExerciseSetsTableOrderingComposer,
+      $$ExerciseSetsTableAnnotationComposer,
+      $$ExerciseSetsTableCreateCompanionBuilder,
+      $$ExerciseSetsTableUpdateCompanionBuilder,
+      (ExerciseSet, $$ExerciseSetsTableReferences),
       ExerciseSet,
       PrefetchHooks Function({bool sessionId, bool exerciseId})
     >;
@@ -1939,5 +1946,6 @@ class $AppDatabaseManager {
       $$ExercisesTableTableManager(_db, _db.exercises);
   $$SessionsTableTableManager get sessions =>
       $$SessionsTableTableManager(_db, _db.sessions);
-  $$SetsTableTableManager get sets => $$SetsTableTableManager(_db, _db.sets);
+  $$ExerciseSetsTableTableManager get exerciseSets =>
+      $$ExerciseSetsTableTableManager(_db, _db.exerciseSets);
 }
