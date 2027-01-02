@@ -8,7 +8,8 @@ your device.
 
 ## Basic structure
 
-- **Exercise**: a movement you add by hand, such as "Bench press".
+- **Exercise**: a movement you add by hand, such as "Bench press". Each one has
+  a category: chest, back, shoulders, arms, legs or core.
 - **Session**: one gym visit, made up of the exercises you did.
 - **Set**: the weight and reps logged for an exercise in a session.
 
@@ -35,4 +36,12 @@ flutter pub get   # install dependencies
 flutter run       # run on a connected device or emulator
 flutter analyze   # check for errors and lint problems
 flutter test      # run the tests
+```
+
+The database tables are defined in `lib/data/database.dart` using
+[Drift](https://drift.simonbinder.eu). After changing them, regenerate
+`database.g.dart`:
+
+```sh
+dart run build_runner build
 ```
