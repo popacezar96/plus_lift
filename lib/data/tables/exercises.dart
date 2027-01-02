@@ -6,6 +6,11 @@ import 'package:drift/drift.dart';
 enum ExerciseCategory { chest, back, shoulders, arms, legs, core }
 
 /// A movement the user adds by hand, such as "Bench press".
+///
+/// The index blocks duplicate names. NOCASE ignores case for A to Z only.
+@TableIndex.sql(
+  'CREATE UNIQUE INDEX exercises_name ON exercises (name COLLATE NOCASE)',
+)
 class Exercises extends Table {
   late final id = integer().autoIncrement()();
   late final name = text().withLength(min: 1, max: 100)();

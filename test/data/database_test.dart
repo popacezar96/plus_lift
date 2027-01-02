@@ -49,6 +49,22 @@ void main() {
     expect(exercise.archived, isFalse);
   });
 
+  test('rejects two exercises with the same name, ignoring case', () async {
+    await addExercise();
+
+    await expectLater(
+      db
+          .into(db.exercises)
+          .insert(
+            ExercisesCompanion.insert(
+              name: 'BENCH PRESS',
+              category: ExerciseCategory.chest,
+            ),
+          ),
+      throwsA(isA<SqliteException>()),
+    );
+  });
+
   test('a new session has no end time', () async {
     await addSession();
 

@@ -984,6 +984,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ExercisesTable exercises = $ExercisesTable(this);
   late final $SessionsTable sessions = $SessionsTable(this);
   late final $ExerciseSetsTable exerciseSets = $ExerciseSetsTable(this);
+  late final Index exercisesName = Index(
+    'exercises_name',
+    'CREATE UNIQUE INDEX exercises_name ON exercises (name COLLATE NOCASE)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -992,6 +996,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     exercises,
     sessions,
     exerciseSets,
+    exercisesName,
   ];
 }
 
